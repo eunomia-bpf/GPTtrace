@@ -56,6 +56,19 @@ Attaching to kernel allocators, Ctrl+C to quit.
 (b'node', 410, 18, b'd...1', 20299.252458, b'alloc entered, size = 2048')
 ```
 
+### Investigate a performance problem in several steps
+
+`--analyze` lets the model run a short investigation instead of a single command. At each step it picks one tool from a fixed list of read-only BCC tools (`runqlat`, `biolatency`, `profile`, `offcputime`, `syscount`, `tcpretrans`, ...), the tool runs for at most 30 seconds, and its output is fed back so the model can choose the next step or write the final report.
+
+```console
+$ gpttrace --analyze "my build got slower since this morning, why?"
+Step 1: sudo timeout --signal=INT --kill-after=5 10 /usr/sbin/runqlat-bpfcc  (check scheduler latency first)
+Run it? [y/N] y
+...
+```
+
+Each command is shown and needs confirmation unless `--yes` is given. `--max-steps` (default 5) bounds how many tools run. Commands are executed without a shell, and only the listed tools and plain arguments are accepted.
+
 ## How it works
 
 ![GPTtrace/doc/how-it-works.png](doc/how-it-works.png)

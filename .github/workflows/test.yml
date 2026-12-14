@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version: ["3.9", "3.10", "3.11", "3.12"]
@@ -29,4 +29,5 @@ jobs:
         # Note: Full tests require user input and are skipped in CI
         # Run only import and basic syntax checks
         python -c "from gpttrace.bpftrace import TestRunBpftrace; print('Test class imported successfully')"
+        python -m unittest discover -s tests -v
 
