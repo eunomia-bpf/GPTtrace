@@ -72,9 +72,18 @@ This process ensures that the eBPF program is tailored to the user's specific en
 
 ## Installation 🔧
 
+Install from a checkout of this repository:
+
 ```sh
-pip install gpttrace
+git clone https://github.com/eunomia-bpf/GPTtrace.git
+cd GPTtrace
+pip install -r requirements.txt
+pip install .
 ```
+
+`requirements.txt` pins `openai==0.27.8`; the code uses `openai.ChatCompletion`, which openai 1.0 removed.
+
+The `gpttrace` package on PyPI (0.1.2, July 2023) predates the current code and fails to start with current dependencies (`ModuleNotFoundError: No module named 'langchain.chains'`), so `pip install gpttrace` is not a working install path until a newer release is published.
 
 ## Usage and Setup 🛠
 
